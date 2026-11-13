@@ -7,6 +7,22 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ---
 
+## [1.1.2] - 2026-11-13
+
+### ✨ Ajouté & Amélioré
+- **Bouton Direct « ⚡ Patcher » dans le Centre de Contrôle** :
+  - Ajout d'une action directe pour injecter ou réinjecter Vencord en 1 clic directement depuis le Centre de Contrôle (`VencordEXSettings.exe`), sans avoir à quitter ou passer par le lanceur.
+  - Rafraîchissement dynamique immédiat de l'état du patch (`✓ ACTIF`) et journalisation claire dans la console.
+- **Auto-Patching Pré-Lancement Garanti** :
+  - Le bouton « 🎮 Lancer » du Centre de Contrôle vérifie désormais si Discord est patché avant le démarrage et applique automatiquement l'injection Vencord si nécessaire, empêchant tout lancement non patché.
+- **Prise en Charge du Démarrage Windows (Registre `HKCU Run`)** :
+  - L'association des raccourcis configure désormais également la clé `HKCU:\Software\Microsoft\Windows\CurrentVersion\Run\Discord` pour pointer vers `VencordEX.exe`. Discord est ainsi vérifié et auto-patché même lorsqu'il se lance au démarrage de Windows après une mise à jour nocturne silencieuse de Discord.
+  - Restauration propre de l'appel d'origine (`Update.exe --processStart Discord.exe`) lors du dépatchage des raccourcis ou de la désinstallation.
+- **Clarification de l'Interface** :
+  - Renommage du bouton ambigu « Patcher (Auto) » dans la section « RACCOURCIS DISCORD » en « Lier raccourcis » pour lever toute confusion entre l'association des raccourcis Windows et le patch des fichiers de Discord.
+
+---
+
 ## [1.1.1] - 2026-09-11
 
 ### 🛡️ Corrigé & Blindage de Résilience

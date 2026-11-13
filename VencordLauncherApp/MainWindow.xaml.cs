@@ -16,7 +16,7 @@ namespace VencordLauncher
 {
     public partial class MainWindow : Window
     {
-        public static readonly Version CurrentVersion = new Version(1, 1, 1);
+        public static readonly Version CurrentVersion = new Version(1, 1, 2);
         public const string GitHubRepo = "t12lve/VencordEX";
 
         private bool _isTestMode = false;
@@ -721,6 +721,17 @@ start """" ""{targetVencordEX}"" --manager
                             catch { }
                         }
                     }
+
+                    // 3. Clé de démarrage automatique Windows (HKCU Run) pour garantir l'auto-patch au boot
+                    try
+                    {
+                        using var runKey = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
+                        if (runKey != null && runKey.GetValue("Discord") != null)
+                        {
+                            runKey.SetValue("Discord", $"\"{exePath}\"");
+                        }
+                    }
+                    catch { }
                 }
             }
         }
@@ -776,6 +787,17 @@ start """" ""{targetVencordEX}"" --manager
                         {
                             string vencordLnk = Path.Combine(programsDir, "VencordEX.lnk");
                             if (File.Exists(vencordLnk)) File.Delete(vencordLnk);
+                        }
+                        catch { }
+
+                        // Restaurer la clé de démarrage automatique Windows (HKCU Run)
+                        try
+                        {
+                            using var runKey = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
+                            if (runKey != null && runKey.GetValue("Discord") != null)
+                            {
+                                runKey.SetValue("Discord", $"\"{updateExe}\" --processStart Discord.exe");
+                            }
                         }
                         catch { }
                     }
@@ -872,6 +894,34 @@ start """" ""{targetVencordEX}"" --manager
 
             LblManagerLog.Text = "✓ OpenAsar désinstallé avec succès !";
             RefreshStatusUI();
+        }
+
+        // Action : Patcher manuellement / réinjecter Vencord dans Discord
+        private async void BtnPatchDiscord_Click(object sender, RoutedEventArgs e)
+        {
+            await ApplyVencordPatchAsync();
+        }
+
+        private async Task<bool> ApplyVencordPatchAsync()
+        {
+            try
+            {
+                LblManagerLog.Text = "Application du patch Vencord en cours...";
+                await EnsureCliBinaryAsync();
+                await Task.Run(() =>
+                {
+                    RunCliCommand("-install -branch auto");
+                });
+                DetectDiscordVersion();
+                RefreshStatusUI();
+                LblManagerLog.Text = "✓ Discord a été patché avec succès avec Vencord !";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LblManagerLog.Text = "Erreur lors du patch : " + ex.Message;
+                return false;
+            }
         }
 
         // Action : Restaurer Discord d'origine (retirer tous les patchs)
@@ -1007,8 +1057,26 @@ start """" ""{targetVencordEX}"" --manager
             catch { }
         }
 
-        private void BtnLaunchDiscordNow_Click(object sender, RoutedEventArgs e)
+        private async void BtnLaunchDiscordNow_Click(object sender, RoutedEventArgs e)
         {
+            DetectDiscordVersion();
+            bool isPatched = false;
+            if (_latestAppDir != null)
+            {
+                string resourcesDir = Path.Combine(_latestAppDir, "resources");
+                string patchedIndicator = Path.Combine(resourcesDir, "_app.asar");
+                if (File.Exists(patchedIndicator))
+                {
+                    isPatched = true;
+                }
+            }
+
+            if (!isPatched)
+            {
+                LblManagerLog.Text = "Discord n'est pas patché. Injection automatique de Vencord avant lancement...";
+                await ApplyVencordPatchAsync();
+            }
+
             LaunchDiscord();
             Application.Current.Shutdown();
         }

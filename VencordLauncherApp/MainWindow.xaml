@@ -241,7 +241,7 @@
                             <TextBlock Text="VENCORDEX" FontWeight="Black" FontSize="13" Foreground="#8da0f9"/>
                             <TextBlock Text=" • CENTRE DE CONTRÔLE" FontWeight="Bold" FontSize="13" Foreground="#4c536b" Margin="4,0,0,0"/>
                             <Border Background="#1c2234" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                <TextBlock Text="v1.1.1" FontSize="10.5" FontWeight="Bold" Foreground="#8da0f9"/>
+                                <TextBlock Text="v1.1.2" FontSize="10.5" FontWeight="Bold" Foreground="#8da0f9"/>
                             </Border>
                         </StackPanel>
 
@@ -304,7 +304,7 @@
 
                             <StackPanel Grid.Column="4">
                                 <TextBlock Text="VERSION EX" FontSize="9" FontWeight="Bold" Foreground="#5e6682"/>
-                                <TextBlock x:Name="LblVencordEXVersion" Text="v1.1.1" FontSize="11.5" FontWeight="Bold" Foreground="#8da0f9" Margin="0,2,0,0"/>
+                                <TextBlock x:Name="LblVencordEXVersion" Text="v1.1.2" FontSize="11.5" FontWeight="Bold" Foreground="#8da0f9" Margin="0,2,0,0"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -332,11 +332,11 @@
                                         <ColumnDefinition Width="6"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Button Click="BtnPatchShortcut_Click" Grid.Column="0" Height="32" Background="#5865F2" Cursor="Hand">
+                                    <Button Click="BtnPatchShortcut_Click" Grid.Column="0" Height="32" Background="#5865F2" Cursor="Hand" ToolTip="Associer les raccourcis Windows à VencordEX pour l'auto-patch">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
                                                 <Border Background="{TemplateBinding Background}" CornerRadius="6">
-                                                    <TextBlock Text="Patcher (Auto)" FontSize="10.5" FontWeight="Bold" Foreground="#fff" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Lier raccourcis" FontSize="10.5" FontWeight="Bold" Foreground="#fff" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
                                             </ControlTemplate>
                                         </Button.Template>
@@ -421,27 +421,38 @@
                         <!-- CARTE 4 : RESTAURATION & LANCEMENT -->
                         <Border Grid.Row="2" Grid.Column="2" Background="#111420" CornerRadius="10" Padding="12" BorderBrush="#1c2234" BorderThickness="1">
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="🛡️ RESTAURATION &amp; ACTIONS" FontSize="10" FontWeight="Bold" Foreground="#9ca3af" Margin="0,0,0,6"/>
+                                <TextBlock Text="🛡️ ACTIONS &amp; LANCEMENT DISCORD" FontSize="10" FontWeight="Bold" Foreground="#9ca3af" Margin="0,0,0,6"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="6"/>
                                         <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="1.1*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Button Click="BtnRestoreDiscordClean_Click" Grid.Column="0" Height="32" Background="#261b1f" Cursor="Hand">
+                                    <Button Click="BtnPatchDiscord_Click" Grid.Column="0" Height="32" Background="#142b20" Cursor="Hand" ToolTip="Injecter ou réparer le patch Vencord dans Discord">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}" BorderBrush="#42252c" BorderThickness="1" CornerRadius="6">
-                                                    <TextBlock Text="Dépatcher Discord" FontSize="10" FontWeight="SemiBold" Foreground="#f87171" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <Border Background="{TemplateBinding Background}" BorderBrush="#1e4432" BorderThickness="1" CornerRadius="6">
+                                                    <TextBlock Text="⚡ Patcher" FontSize="10" FontWeight="Bold" Foreground="#10B981" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
                                             </ControlTemplate>
                                         </Button.Template>
                                     </Button>
-                                    <Button Click="BtnLaunchDiscordNow_Click" Grid.Column="2" Height="32" Background="#5865F2" Cursor="Hand">
+                                    <Button Click="BtnRestoreDiscordClean_Click" Grid.Column="2" Height="32" Background="#261b1f" Cursor="Hand" ToolTip="Supprimer le patch Vencord et restaurer Discord officiel">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" BorderBrush="#42252c" BorderThickness="1" CornerRadius="6">
+                                                    <TextBlock Text="Dépatcher" FontSize="10" FontWeight="SemiBold" Foreground="#f87171" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                    <Button Click="BtnLaunchDiscordNow_Click" Grid.Column="4" Height="32" Background="#5865F2" Cursor="Hand" ToolTip="Patche automatiquement si nécessaire et lance Discord">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
                                                 <Border Background="{TemplateBinding Background}" CornerRadius="6">
-                                                    <TextBlock Text="🎮 Lancer Discord" FontSize="10.5" FontWeight="Bold" Foreground="#fff" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="🎮 Lancer" FontSize="10.5" FontWeight="Bold" Foreground="#fff" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
                                             </ControlTemplate>
                                         </Button.Template>

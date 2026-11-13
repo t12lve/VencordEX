@@ -175,6 +175,17 @@ namespace VencordSetup
                                         catch { }
                                     }
                                 }
+
+                                // Mise à jour de la clé de démarrage automatique Windows (HKCU Run)
+                                try
+                                {
+                                    using var runKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
+                                    if (runKey != null && runKey.GetValue("Discord") != null)
+                                    {
+                                        runKey.SetValue("Discord", $"\"{targetVencordEX}\"");
+                                    }
+                                }
+                                catch { }
                             }
                         }
                     }
@@ -188,7 +199,7 @@ namespace VencordSetup
                             if (key != null)
                             {
                                 key.SetValue("DisplayName", "VencordEX");
-                                key.SetValue("DisplayVersion", "1.1.1");
+                                key.SetValue("DisplayVersion", "1.1.2");
                                 key.SetValue("Publisher", "t12lve le vibecodeur de l'extreme");
                                 key.SetValue("DisplayIcon", targetVencordEX + ",0");
                                 key.SetValue("InstallLocation", targetDir);
