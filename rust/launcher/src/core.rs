@@ -122,9 +122,9 @@ pub fn run_uninstall(paths: &EnvPaths, exe_dir: &Path) -> ! {
     let dir_text = exe_dir.to_string_lossy();
     if dir_text.to_ascii_lowercase().contains("program files") {
         let command = format!("timeout /t 2 /nobreak > NUL & rmdir /s /q \"{}\"", dir_text);
+        // raw_arg : cmd /c garderait sinon les guillemets externes et échouerait.
         let _ = Command::new("cmd.exe")
-            .arg("/c")
-            .arg(command)
+            .raw_arg(format!("/c {command}"))
             .creation_flags(0x0800_0000)
             .spawn();
     }

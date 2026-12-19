@@ -338,12 +338,12 @@ pub fn run_apply_update(args: &[String]) -> i32 {
     );
 
     if self_exe != target_exe {
-        let cleanup = format!(
-            "ping -n 2 127.0.0.1 >nul & del /f /q \"{}\"",
-            self_exe.display()
-        );
+        // raw_arg : cmd /c garderait sinon les guillemets externes et échouerait.
         let _ = Command::new("cmd.exe")
-            .args(["/c", &cleanup])
+            .raw_arg(format!(
+                "/c ping -n 2 127.0.0.1 >nul & del /f /q \"{}\"",
+                self_exe.display()
+            ))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -427,7 +427,7 @@ pub fn run_update_mode(args: &[String]) -> i32 {
         return 0;
     }
 
-    match update::download_latest_binary(current) {
+    match update::download_release_binary(&tag, current) {
         Ok(bytes) => {
             let updates_dir = paths.vencord_dir.join("updates");
             let _ = fs::create_dir_all(&updates_dir);

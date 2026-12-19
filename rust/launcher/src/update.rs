@@ -145,13 +145,24 @@ pub fn download_binary(url: &str, digest: Option<&str>) -> Result<Vec<u8>, Strin
     Ok(data.to_vec())
 }
 
-/// Télécharge le dernier VencordEX.exe publié. L'API fournit l'URL et le digest ;
-/// en cas de limite de débit, l'URL directe de la release sert de repli.
-pub fn download_latest_binary(current: Version) -> Result<Vec<u8>, String> {
-    let mut url =
-        format!("https://github.com/{GITHUB_REPO}/releases/latest/download/VencordEX.exe");
+/// URL immuable d'un asset pour un tag précis (évite tout décalage du cache `latest`).
+pub fn release_asset_url(tag: &str) -> String {
+    format!("https://github.com/{GITHUB_REPO}/releases/download/{tag}/VencordEX.exe")
+}
+
+/// Vrai si la release renvoyée par l'API correspond bien au tag attendu.
+pub fn api_release_matches_tag(release: &ReleaseInfo, expected_tag: &str) -> bool {
+    release.parsed.is_some() && release.parsed == parse_remote_tag(expected_tag)
+}
+
+/// Télécharge le VencordEX.exe du tag demandé. L'URL directe du tag sert de source ;
+/// l'API n'apporte que le digest SHA-256, et seulement si elle décrit le même tag.
+pub fn download_release_binary(tag: &str, current: Version) -> Result<Vec<u8>, String> {
+    let mut url = release_asset_url(tag);
     let mut digest: Option<String> = None;
-    if let Some(release) = check_github_update(current) {
+    if let Some(release) = check_github_update(current)
+        && api_release_matches_tag(&release, tag)
+    {
         if !release.exe_url.is_empty() {
             url = release.exe_url;
         }
@@ -268,6 +279,21 @@ mod tests {
         );
 
         assert!(parse_release_json("not json", Version::new(1, 1, 2)).is_none());
+    }
+
+    #[test]
+    fn asset_url_is_tag_specific_and_api_must_match_tag() {
+        assert_eq!(
+            release_asset_url("v1.2.0"),
+            "https://github.com/t12lve/VencordEX/releases/download/v1.2.0/VencordEX.exe"
+        );
+        let json = r#"{"tag_name":"v1.1.1","html_url":"","assets":[{"name":"VencordEX.exe","browser_download_url":"https://example/old.exe"}]}"#;
+        let old_release = parse_release_json(json, Version::new(1, 2, 0)).unwrap();
+        assert!(!api_release_matches_tag(&old_release, "v1.2.0"));
+        assert!(api_release_matches_tag(&old_release, "1.1.1"));
+        let json = r#"{"tag_name":"v1.2.0","html_url":"","assets":[]}"#;
+        let good = parse_release_json(json, Version::new(1, 1, 9)).unwrap();
+        assert!(api_release_matches_tag(&good, "v1.2.0"));
     }
 
     #[test]
