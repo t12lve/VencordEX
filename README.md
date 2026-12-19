@@ -5,8 +5,13 @@
 </p>
 
 <p align="center">
-  <b>Le lanceur autonome intelligent qui maintient Vencord injecté après chaque mise à jour de Discord.</b><br>
-  <i>Avec préchargeur fluide ultra-rapide, Centre de Contrôle GUI et installeur Windows Program Files.</i>
+  <img src="https://img.shields.io/badge/langage-Rust-000000?logo=rust&logoColor=white" alt="Langage : Rust"/>
+  <img src="https://img.shields.io/badge/version-1.2.0-5865F2" alt="Version 1.2.0"/>
+</p>
+
+<p align="center">
+  <b>Le lanceur autonome qui maintient Vencord injecté après chaque mise à jour de Discord.</b><br>
+  <i>Écrit en Rust : lanceur, préchargeur, Centre de Contrôle, service silencieux et installeur Windows.</i>
 </p>
 
 <p align="center">
@@ -17,6 +22,14 @@
   <a href="#-fonctionnalités">✨ Fonctionnalités</a> •
   <a href="#-téléchargements--installation">📦 Installation</a>
 </p>
+
+---
+
+## 🦀 Écrit en Rust
+
+Depuis la version 1.2.0, **tout VencordEX est écrit en Rust** : le lanceur (`VencordEX.exe`), le centre de contrôle (`VencordEXSettings.exe`), le service silencieux (`--service`, `--update`) et l'installeur (`VencordEX-Setup.exe`). Les sources sont dans [`rust/`](rust/) (crates `vencordex-ui`, `vencordex`, `vencordex-setup`).
+
+Le code Vencord upstream (TypeScript/JavaScript/CSS) et les anciennes applications C# restent dans le dépôt comme référence, mais sont exclus des statistiques de langage par [`.gitattributes`](.gitattributes) (`linguist-vendored`) : **GitHub affiche Rust comme langage principal du dépôt**.
 
 ---
 

@@ -1,1 +1,19 @@
 * text=auto eol=lf
+
+# GitHub Linguist : Rust est le langage principal affiché pour VencordEX.
+# Le code Vencord upstream (TypeScript/JS/CSS), les anciennes applications C#
+# et les scripts historiques restent dans le dépôt pour référence, mais sont
+# exclus des statistiques de langage.
+src/** linguist-vendored
+packages/** linguist-vendored
+browser/** linguist-vendored
+scripts/** linguist-vendored
+patches/** linguist-vendored
+eslint.config.mjs linguist-vendored
+VencordLauncherApp/** linguist-vendored
+VencordSetupApp/** linguist-vendored
+auto-patcher/** linguist-vendored
+*.html linguist-documentation
+docs/** linguist-documentation
+pnpm-lock.yaml linguist-generated
+rust/Cargo.lock linguist-generated
