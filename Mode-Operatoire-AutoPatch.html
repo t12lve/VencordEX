@@ -44,6 +44,8 @@
         a { color: var(--accent-ink); text-decoration: none; }
         a:hover { text-decoration: underline; }
 
+        img { max-width: 100%; height: auto; }
+
         code {
             font-family: var(--mono);
             font-size: 0.88em;
@@ -162,6 +164,8 @@
             padding-bottom: 76px;
         }
 
+        .hero > * { min-width: 0; }
+
         .hero h1 {
             margin: 0 0 20px;
             font-size: 42px;
@@ -194,6 +198,7 @@
         /* Fenêtres et captures */
         .window {
             margin: 0;
+            max-width: 100%;
             background: var(--bg);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius);
@@ -256,7 +261,7 @@
         /* Galerie */
         .shots-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 28px 24px;
             align-items: start;
         }
@@ -417,7 +422,7 @@
                 padding-top: 44px;
                 padding-bottom: 52px;
             }
-            .hero h1 { font-size: 33px; }
+            .hero h1 { font-size: 32px; }
             .section { padding: 48px 0; }
             .features { grid-template-columns: 1fr; gap: 24px; }
             .shots-grid { grid-template-columns: 1fr; }
