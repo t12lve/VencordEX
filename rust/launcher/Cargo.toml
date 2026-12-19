@@ -1,0 +1,47 @@
+[package]
+name = "vencordex"
+version.workspace = true
+edition.workspace = true
+description = "VencordEX : lanceur, auto-patcher et centre de contrôle Windows"
+build = "build.rs"
+
+[lib]
+name = "vencordex"
+path = "src/lib.rs"
+
+[[bin]]
+name = "VencordEX"
+path = "src/main.rs"
+
+[dependencies]
+vencordex-ui = { path = "../ui" }
+eframe.workspace = true
+ico = "0.6"
+serde_json = "1"
+sha2 = "0.11"
+zip = { version = "2.6", default-features = false, features = ["deflate"] }
+rfd = { version = "0.18", default-features = false }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "rustls", "rustls-native-certs", "gzip", "json"] }
+winreg = "0.56"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+] }
+
+[build-dependencies]
+embed-resource = "3"

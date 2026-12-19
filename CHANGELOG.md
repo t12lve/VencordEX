@@ -7,6 +7,24 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ---
 
+## [1.2.0] - 2026-12-19
+
+### 🔄 Mise à jour automatique silencieuse
+- **Tâche planifiée Windows `VencordEX Update`** créée par l'installeur (toutes les 10 minutes, privilèges élevés) : télécharge et remplace `VencordEX.exe` et `VencordEXSettings.exe` sans fenêtre ni UAC.
+- **Vérification à chaque lancement** (`--update --if-stale 60`) via la redirection `releases/latest` de GitHub (sans limite d'API), avec repli sur l'API pour récupérer l'URL et l'empreinte SHA-256 de l'asset.
+- **Téléchargement vérifié** : taille minimale, en-tête PE `MZ`, empreinte SHA-256 du digest GitHub si présent, écriture atomique et verrou anti-concurrence.
+- **Relais `--apply-update`** : le nouveau binaire attend la fin de l'ancien processus puis remplace les exécutables avec nouvelles tentatives ; le Centre de Contrôle conserve le bouton manuel et relance le Centre de Contrôle après remplacement.
+- **Installeur** : case « Mettre à jour VencordEX automatiquement » (cochée par défaut), fermeture des instances VencordEX en cours avant réinstallation, entrée de désinstallation mise à jour (16 Mo) ; la désinstallation supprime la tâche planifiée et les fichiers de mise à jour.
+
+### ♻️ Réécriture en Rust
+- **Lanceur, centre de contrôle, service et installeur réécrits en Rust** (egui/eframe) : binaires natifs `VencordEX.exe`, `VencordEXSettings.exe` et `VencordEX-Setup.exe`, sans dépendance au runtime .NET.
+- **Interface repensée** (préchargeur, dialogue de mise à jour, Centre de Contrôle, assistant d'installation) : surfaces graphite, typographie Segoe UI, icônes filaires, textes sans emoji ni slogans.
+- **Mode service silencieux `--service`** : vérifie et réapplique le patch Vencord sans interface puis lance Discord ; les scripts `auto-patcher/` délèguent à ce mode.
+- **Correctifs** : le patch différé ne relance plus Discord quand la session est déjà ouverte, téléchargement atomique de `VencordInstallerCli`, restauration ZIP protégée contre les chemins `..`, icône des raccourcis corrigée.
+- **Compilation** : `cargo build --release -p vencordex` puis `cargo build --release -p vencordex-setup` (voir README).
+
+---
+
 ## [1.1.2] - 2026-11-13
 
 ### ✨ Ajouté & Amélioré

@@ -1,0 +1,9 @@
+[package]
+name = "vencordex-ui"
+version.workspace = true
+edition.workspace = true
+description = "Composants d'interface partagés par VencordEX et son installeur"
+
+[dependencies]
+eframe.workspace = true
+ico = "0.6"

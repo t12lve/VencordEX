@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["ui", "launcher", "setup"]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2024"
+
+[workspace.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "accesskit"] }
+
+[profile.release]
+lto = true
+opt-level = "s"
+codegen-units = 1
+strip = true
+panic = "abort"

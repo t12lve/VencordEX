@@ -4,23 +4,29 @@
 
 Ce dossier contient tout pour installer et utiliser VencordEX :
 
-1. VencordEX-Setup.exe (~2 Mo) [NOUVEAU - RECOMMANDÉ] :
+1. VencordEX-Setup.exe (~12 Mo) [RECOMMANDÉ] :
    L'installeur officiel Windows avec élévation Administrateur.
    - Installe VencordEX proprement dans : "C:\Program Files\VencordEX".
    - Configure automatiquement tous vos raccourcis Discord (Auto-Patch).
    - Crée le raccourci "VencordEX" dans votre menu Démarrer.
+   - Enregistre la tâche planifiée "VencordEX Update" qui installe en
+     silence les nouvelles versions publiées sur GitHub (vérification
+     toutes les 10 minutes et à chaque lancement de Discord).
    - Enregistre l'application dans "Applications et fonctionnalités"
      de Windows pour pouvoir la désinstaller proprement à tout moment.
 
-2. VencordEX.exe (~1 Mo) :
-   L'exécutable principal (portable).
-   - Lance Discord instantanément si déjà patché (< 20 ms).
-   - Affiche le préchargeur animé en cas de mise à jour pour réinjecter Vencord.
+2. VencordEX.exe (~7 Mo) :
+   L'exécutable principal (portable, natif Rust).
+   - Lance Discord sans fenêtre si le patch Vencord est déjà en place.
+   - Affiche le préchargeur en cas de mise à jour pour réappliquer Vencord.
+   - Se met à jour automatiquement en arrière-plan (GitHub Releases).
+   - Modes : --service (auto-patch silencieux), --update (mise à jour),
+     --gui (Centre de Contrôle).
 
-3. VencordEXSettings.exe (~1 Mo) :
-   L'application dédiée aux paramètres et au Centre de Contrôle.
-   - Ouvrez-le pour gérer vos sauvegardes (.zip), installer OpenAsar,
-     ou restaurer l'état officiel de Discord.
+3. VencordEXSettings.exe (~7 Mo) :
+   Copie de VencordEX.exe ouverte directement sur le Centre de Contrôle.
+   - Gérez vos sauvegardes (.zip), OpenAsar, les raccourcis Windows,
+     les mises à jour GitHub ou restaurez l'état officiel de Discord.
 
 ========================================================================
 Guide interactif complet : Double-cliquez sur "Mode-Operatoire.html"

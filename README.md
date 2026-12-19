@@ -29,7 +29,7 @@ Sous Windows, chaque mise à jour automatique de Discord (gérée par *Squirrel 
 
 ### 🛡️ Nos Engagements & Principes :
 1. **Compagnon, pas un remplacement** :  
-   VencordEX n'est **PAS** un fork divergent du code de Vencord. C'est un wrapper / gardien de démarrage léger (~1 Mo) sous Windows qui veille à ce que l'injection officielle de Vencord reste active au fil des mises à jour de Discord.
+   VencordEX n'est **PAS** un fork divergent du code de Vencord. C'est un wrapper / gardien de démarrage léger (~7 Mo) sous Windows qui veille à ce que l'injection officielle de Vencord reste active au fil des mises à jour de Discord.
 2. **Utilisation des binaires officiels** :  
    VencordEX télécharge et utilise exclusivement l'utilitaire officiel [`VencordInstallerCli`](https://github.com/Vencord/Installer) et les distributions officielles de Vencord hébergées sur GitHub.
 3. **Zéro Télémétrie, Zéro Espionnage, 100% Local** :  
@@ -59,7 +59,7 @@ Sous Windows, chaque mise à jour automatique de Discord (gérée par *Squirrel 
 ## ✨ Fonctionnalités de VencordEX
 
 - ⚡ **Auto-Patch Silencieux & Résilience Discord** : Détecte au lancement si Discord a été mis à jour et réinjecte Vencord avant que Discord n'apparaisse. Sécurise le démarrage contre les crashs internes du runtime Discord (`EnvironmentNotInitialized`).
-- 🔄 **Mise à jour Automatique GitHub** : Le Centre de Contrôle interroge directement les releases de [t12lve/VencordEX](https://github.com/t12lve/VencordEX) et permet la mise à jour à chaud de VencordEX en 1 clic sans re-téléchargement manuel.
+- 🔄 **Mise à jour Automatique Silencieuse** : L'installeur enregistre une tâche planifiée Windows (`VencordEX Update`, toutes les 10 minutes) et chaque lancement vérifie les releases de [t12lve/VencordEX](https://github.com/t12lve/VencordEX). Une nouvelle version est téléchargée, vérifiée (taille, en-tête PE, SHA-256 si fourni par GitHub) puis appliquée en arrière-plan sans fenêtre ni UAC. Le Centre de Contrôle garde aussi le bouton manuel « Installer vX.Y.Z ».
 - 🎨 **Préchargeur Fluide (Motion Preloader)** : Un écran de chargement moderne et soigné avec compteur `00%` ➔ `100%`, dégradé dynamique et signature :  
   `t12lve le vibecodeur de l'extreme`.
 - 🛡️ **Dialogue Intelligent (Discord déjà ouvert)** :  
@@ -67,13 +67,15 @@ Sous Windows, chaque mise à jour automatique de Discord (gérée par *Squirrel 
   - **⚡ Oui, redémarrer** : Ferme proprement la session, patche et relance Discord.
   - **⏱ Au prochain lancement** : Patche en tâche de fond et conserve votre appel / session active sans interruption.
 - 🎛️ **Centre de Contrôle Dédié (`VencordEXSettings.exe`)** :
-  - **🔄 Mise à Jour en 1 clic** : Indicateur de version en direct (`v1.1.2`), vérification instantanée et auto-swap sécurisé.
+  - **🔄 Mise à Jour en 1 clic** : Indicateur de version en direct (`v1.2.0`), vérification instantanée et auto-swap sécurisé.
   - **🔗 Gestion des Raccourcis** : Patcher ou restaurer les raccourcis Windows (Menu Démarrer, dossier `Discord Inc`, Barre des tâches, Bureau).
   - **⚡ Intégration d'OpenAsar** : Installer ou retirer OpenAsar en 1 clic pour optimiser les performances de Discord.
   - **🛡️ Restauration Discord** : Dépatcher Discord à 100% pour revenir à la version officielle originale.
   - **💾 Sauvegarde & Restauration de vos Préférences** : Exporte vos plugins activés (`settings.json`), votre CSS rapide (`quickCss.css`) et tous vos thèmes (`.theme.css`) dans une archive ZIP horodatée réimportable en 1 clic.
 - 📦 **Véritable Installeur Windows (`VencordEX-Setup.exe`)** :  
-  Installe VencordEX dans `C:\Program Files\VencordEX` avec élévation Administrateur et enregistrement dans **« Applications et fonctionnalités »** de Windows pour une désinstallation propre.
+  Installe VencordEX dans `C:\Program Files\VencordEX` avec élévation Administrateur, enregistre la tâche de mise à jour automatique, remplace les instances en cours lors d'une réinstallation et s'enregistre dans **« Applications et fonctionnalités »** de Windows pour une désinstallation propre.
+- ⚙️ **Service silencieux (`--service`)** :
+  Vérifie et réapplique le patch Vencord sans interface, puis lance Discord. Les lanceurs `auto-patcher/` (`.vbs` / `.ps1`) délèguent à ce mode Rust.
 
 ---
 
@@ -92,19 +94,34 @@ Téléchargez la dernière version dans le dossier [`prod/`](prod/) :
 
 ## 🛠️ Compilation depuis les sources
 
-Prérequis : [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+Le lanceur (`VencordEX.exe`), le Centre de Contrôle (`VencordEXSettings.exe`), le service silencieux (`--service`) et l'installeur (`VencordEX-Setup.exe`) sont écrits en Rust (egui/eframe). Les anciens projets C# `VencordLauncherApp/` et `VencordSetupApp/` restent dans le dépôt uniquement comme référence historique.
+
+Prérequis : [Rust stable](https://rustup.rs/) (édition 2024) et les outils de compilation MSVC (Visual Studio Build Tools) avec le SDK Windows.
 
 ```powershell
-# 1. Cloner le dépôt
-git clone https://github.com/t12lve/VencordEX.git
-cd VencordEX
+# 1. Compiler et tester le lanceur, le centre de contrôle et l'interface partagée
+cd rust
+cargo test -p vencordex
+cargo build --release -p vencordex
 
-# 2. Compiler VencordEX
-dotnet publish "VencordLauncherApp" -c Release -o "prod"
+# 2. Déployer le binaire (VencordEXSettings.exe est une copie de VencordEX.exe)
+copy target\release\VencordEX.exe ..\prod\VencordEX.exe
+copy target\release\VencordEX.exe ..\prod\VencordEXSettings.exe
 
-# 3. Compiler l'installeur Windows
-dotnet publish "VencordSetupApp" -c Release -o "prod"
+# 3. Compiler l'installeur Windows (embarque ..\prod\VencordEX.exe)
+cargo build --release -p vencordex-setup
+copy target\release\VencordEX-Setup.exe ..\prod\VencordEX-Setup.exe
 ```
+
+Structure du workspace `rust/` :
+
+| Crate | Rôle |
+| :--- | :--- |
+| `ui/` | Thème, typographie, icônes et composants partagés (`vencordex-ui`) |
+| `launcher/` | `VencordEX.exe` : lanceur, préchargeur, dialogue de mise à jour, Centre de Contrôle, mode `--service`, auto-update GitHub |
+| `setup/` | `VencordEX-Setup.exe` : assistant d'installation (Program Files, raccourcis, désinstallation) |
+
+Modes utiles de `VencordEX.exe` : `--gui` (Centre de Contrôle), `--service` (auto-patch silencieux puis lancement de Discord), `--update` (vérification et mise à jour silencieuse, utilisé par la tâche planifiée et à chaque lancement), `--apply-update` (relais interne de remplacement des binaires), `--force` / `--repair` (réappliquer le patch), `--test` et `--test --test-confirm` (aperçu de l'interface sans toucher à Discord), `--uninstall`.
 
 ---
 
